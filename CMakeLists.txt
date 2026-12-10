@@ -87,8 +87,17 @@ endif()
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake" )
 include( InternalMacros )
 
-# Debug postfix for all libraries.
-set(CMAKE_DEBUG_POSTFIX "-d")
+# 32/64bits postfix for all libraries.
+if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    set(ARCH_SFX "64")
+else()
+    set(ARCH_SFX "")
+endif()
+
+# debug postfix for all libraries.
+set(CMAKE_DEBUG_POSTFIX   "${ARCH_SFX}-d")   # 64 bits : 64-d     32 bits : -d
+# release postfix for all libraries.
+set(CMAKE_RELEASE_POSTFIX "${ARCH_SFX}")     # 64 bits : 64       32 bits : (nothing)
 
 # Default output locations for the various target types.
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "bin")

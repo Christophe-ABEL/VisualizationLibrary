@@ -61,7 +61,7 @@ Viewport::Viewport(int x, int y, int w, int h)
   mY = y;
   mWidth  = w;
   mHeight = h;
-  mClearColor = fvec4(0,0,0,1);
+  mClearColor = fvec4(0.8f,0,0.1f,1);
   mClearDepth = 1.0f;
   mClearStencil = 0;
   mClearFlags = CF_CLEAR_COLOR_DEPTH;
@@ -109,13 +109,14 @@ void Viewport::activate() const
     GLboolean depth_write_mask = 0;
     glGetBooleanv( GL_DEPTH_WRITEMASK, &depth_write_mask );
 
-    GLboolean stencil_write_mask = 0;
-    glGetBooleanv( GL_STENCIL_WRITEMASK, &stencil_write_mask );
+    GLint stencil_write_mask = 0;
+    glGetIntegerv(GL_STENCIL_WRITEMASK, &stencil_write_mask );
 
     // make sure we clear everything
     glColorMask( GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE );
     glDepthMask( GL_TRUE );
-    glStencilMask( GL_TRUE );
+    //glStencilMask(GL_TRUE);
+	glStencilMask(0xFF);
 
     // enable scissor
     if ( mScissorEnabled )

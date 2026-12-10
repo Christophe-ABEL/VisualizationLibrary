@@ -120,7 +120,7 @@ namespace vl
 				}
 				else
 				{
-					for(int i = 0; i < mVBOsOut.size(); ++i)
+                    for(size_t i = 0; i < mVBOsOut.size(); ++i)
 					{
 						if(mVBOsOut[i]->bufferObject()->handle())
 						{
@@ -153,7 +153,7 @@ namespace vl
 			
 			void updateArrays()
 			{
-				for(int i = 0; i < mVBOsOut.size(); ++i)
+                for(size_t i = 0; i < mVBOsOut.size(); ++i)
 				{
 					updateArray(mVBOsOut[i].get());
 				}

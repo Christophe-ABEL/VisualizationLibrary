@@ -55,13 +55,29 @@ namespace vlWin32
       wc.cbWndExtra    = 0;
       wc.hInstance     = GetModuleHandle(NULL);
       wc.hIcon         = LoadIcon(NULL, IDI_WINLOGO);
-      wc.hCursor       = LoadCursor(NULL, IDC_ARROW);
+      //wc.hCursor       = LoadCursor(NULL, IDC_ARROW);
+	  wc.hCursor       = NULL;
       wc.hbrBackground = NULL;
       wc.lpszMenuName  = NULL;
       wc.lpszClassName = gWin32WindowClassName;
 
       if (!RegisterClass(&wc))
-        MessageBox(NULL, L"Class registration failed.", L"Visualization Library Error", MB_OK);
+        {
+          //MessageBox(NULL, L"Class registration failed.", L"Visualization Library Error", MB_OK);
+          DWORD errorMessageID=GetLastError();
+          LPWSTR messageBuffer = nullptr;
+
+          //Ask Win32 to give us the string version of that message ID.
+          //The parameters we pass in, tell Win32 to create the buffer that holds the message for us (because we don't yet know how long the message string will be).
+          size_t size = FormatMessageW(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+                                       NULL, errorMessageID, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), messageBuffer, 0, NULL);
+
+          //Copy the error message into a std::string.
+          //std::cout<<messageBuffer<<std::endl;
+          MessageBox(NULL, messageBuffer, L"Class registration failed Viewer", MB_OK);
+          //Free the Win32's string's buffer.
+          LocalFree(&messageBuffer);
+        }
       else
         class_already_registered = true;
     }
@@ -195,6 +211,7 @@ LONG WINAPI Win32Window::WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM 
     {
       // Shutdown Win32
       Win32Window::mWinMap.erase(hWnd);
+      win->dispatchDestroyEvent();
       win->destroyWin32GLWindow();
       break;
     }
@@ -323,14 +340,15 @@ void Win32Window::destroyWin32GLWindow()
     {
       if ( wglDeleteContext(mHGLRC) == FALSE )
       {
-        MessageBox(NULL, L"OpenGL context creation failed.\n"
+        MessageBox(NULL, L"OpenGL context deletion failed.\n"
          L"The handle either doesn't specify a valid context or the context is being used by another thread.", L"Visualization Library Error", MB_OK);
       }
       mHGLRC = NULL;
     }
     if (mHDC)
     {
-      DeleteDC(mHDC);
+      //DeleteDC(mHDC);
+	  ReleaseDC(mHWND, mHDC);
       mHDC = NULL;
     }
   }

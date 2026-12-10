@@ -149,12 +149,12 @@ ref<Geometry> Extrusions::extrude( bool compatibilityProfile )
 	{
 	  for(int iquad=0; iquad<prof_count; ++iquad)
         {
-        de->indexBuffer()->at(iquad*6+iseg*4*prof_count + 5) = (iseg + 1) * (GLuint)silhouette().size() + iquad+ previousSilhouetteSize;
-        de->indexBuffer()->at(iquad*6+iseg*4*prof_count + 4) = (iseg + 0) * (GLuint)silhouette().size() + iquad+ previousSilhouetteSize;
-        de->indexBuffer()->at(iquad*6+iseg*4*prof_count + 3) = (iseg + 0) * (GLuint)silhouette().size() + (iquad+1)%silhouette().size()+ previousSilhouetteSize;
-        de->indexBuffer()->at(iquad*6+iseg*4*prof_count + 2) = (iseg + 0) * (GLuint)silhouette().size() + (iquad+1)%silhouette().size()+ previousSilhouetteSize;
-        de->indexBuffer()->at(iquad*6+iseg*4*prof_count + 1) = (iseg + 1) * (GLuint)silhouette().size() + (iquad+1)%silhouette().size()+ previousSilhouetteSize;
-        de->indexBuffer()->at(iquad*6+iseg*4*prof_count + 0) = (iseg + 1) * (GLuint)silhouette().size() + iquad+ previousSilhouetteSize;
+        de->indexBuffer()->at(iquad*6 + iseg*4*prof_count + 5) = (iseg + 1) * (GLuint)silhouette().size() + iquad+ previousSilhouetteSize;
+        de->indexBuffer()->at(iquad*6 + iseg*4*prof_count + 4) = (iseg + 0) * (GLuint)silhouette().size() + iquad+ previousSilhouetteSize;
+        de->indexBuffer()->at(iquad*6 + iseg*4*prof_count + 3) = (iseg + 0) * (GLuint)silhouette().size() + (iquad+1) % silhouettes().at( i )+ previousSilhouetteSize;
+        de->indexBuffer()->at(iquad*6 + iseg*4*prof_count + 2) = (iseg + 0) * (GLuint)silhouette().size() + (iquad+1) % silhouettes().at( i )+ previousSilhouetteSize;
+        de->indexBuffer()->at(iquad*6 + iseg*4*prof_count + 1) = (iseg + 1) * (GLuint)silhouette().size() + (iquad+1) % silhouettes().at( i )+ previousSilhouetteSize;
+        de->indexBuffer()->at(iquad*6 + iseg*4*prof_count + 0) = (iseg + 1) * (GLuint)silhouette().size() + iquad+ previousSilhouetteSize;
         }
 	}
 	/*ref<DrawElementsUInt> de = new DrawElementsUInt( PT_QUADS );
